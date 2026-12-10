@@ -94,7 +94,7 @@ function pintarResultado(r) {
 
   if (r.todo) {
     elEtiqueta.textContent = "TU NOTA DEL RA";
-    elMensaje.textContent = mensajeFinal(r.acum);
+    elMensaje.textContent = mensajeFinal(r.acum, r.aprobado);
   } else {
     elEtiqueta.textContent = "LLEVAS HASTA AHORA";
     elMensaje.textContent = "Todavía faltan trabajos por entrar 🕒";
@@ -103,7 +103,7 @@ function pintarResultado(r) {
   detalle("Peso ya evaluado", fmt(r.evalW / r.totalW * 100, 1) + "%");
 
   if (r.todo) {
-    detalle("Estado", r.acum >= NOTA_APROBADO ? "Aprobado ✅" : "Suspenso ❌");
+    detalle("Estado", r.aprobado ? "Aprobado ✅" : "Suspenso ❌");
     return;
   }
 

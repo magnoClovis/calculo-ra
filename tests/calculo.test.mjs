@@ -60,3 +60,21 @@ test("validarFila detecta valores fuera de rango", function () {
   assert.strictEqual(validarFila({ w: "", g: "" }).malW, false);
   assert.strictEqual(validarFila({ w: "abc", g: "" }).malW, true);
 });
+
+test("una media exacta de 5 sale aprobada aunque la suma binaria sea menor", function () {
+  const r = calcular([{ w: 40, g: 3.5 }, { w: 20, g: 5.8 }, { w: 20, g: 5.7 }, { w: 20, g: 6.5 }]);
+  assert.ok(r.acum < 5);
+  assert.strictEqual(fmt(r.acum, 2), "5,00");
+  assert.strictEqual(r.aprobado, true);
+});
+
+test("una media inferior a 5 no se aprueba por redondear la nota visible", function () {
+  const r = calcular([{ w: 50, g: 5 }, { w: 50, g: 4.998 }]);
+  assert.strictEqual(fmt(r.acum, 2), "5,00");
+  assert.strictEqual(r.aprobado, false);
+});
+
+test("una nota inmediatamente inferior a 5 tampoco se aprueba", function () {
+  const r = calcular([{ w: 50.03, g: 4.999999999999999 }, { w: 49.97, g: 5 }]);
+  assert.strictEqual(r.aprobado, false);
+});
